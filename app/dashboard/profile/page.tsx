@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { removeToken, getToken } from "@/utils/auth";
 import { Loader2 } from "lucide-react";
+import { buildApiUrl } from "@/lib/api"
 
 interface UserData {
   id: number;
@@ -45,7 +46,7 @@ export default function ProfilePage() {
 
       try {
         const res = await fetch(
-          "https://spendtrail-backend.onrender.com/auth/profile",
+          buildApiUrl("/auth/profile"),
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -87,7 +88,7 @@ export default function ProfilePage() {
 
     try {
       const res = await fetch(
-        `https://spendtrail-backend.onrender.com/api/dashboard/update_${goalType}_goal`,
+        buildApiUrl(`/api/dashboard/update_${goalType}_goal`),
         {
           method: "PUT",
           headers: {

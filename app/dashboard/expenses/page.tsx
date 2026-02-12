@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 type Expense = {
   id: number;
@@ -50,7 +51,7 @@ export default function ExpensesPage() {
     const token = localStorage.getItem("jwt_token");
 
     try {
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/expenses", {
+      const response = await fetch(buildApiUrl("/api/expenses"), {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -122,7 +123,7 @@ export default function ExpensesPage() {
       if (!token) throw new Error("User is not authenticated");
 
       const response = await fetch(        
-        `https://spendtrail-backend.onrender.com/api/update_expense/${editingExpenseGroup.category}`,
+        buildApiUrl(`/api/update_expense/${editingExpenseGroup.category}`),
         {
           method: "PUT",
           headers: {

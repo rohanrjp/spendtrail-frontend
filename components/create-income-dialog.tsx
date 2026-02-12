@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import dynamic from "next/dynamic";
 import {toast} from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 const EmojiPicker = dynamic(() => import("emoji-picker-react"), { ssr: false });
 
@@ -46,7 +47,7 @@ export function CreateIncomeDialog({
     }
 
     try {
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/create_income", {
+      const response = await fetch(buildApiUrl("/api/create_income"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

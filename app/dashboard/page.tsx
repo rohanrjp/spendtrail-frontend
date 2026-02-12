@@ -8,6 +8,7 @@ import  IncomeExpenseAnalysis  from "@/components/incomevsexpense";
 import { CreditCard, Wallet, PiggyBank, TrendingUp } from "lucide-react";
 import { AIFinancialAdvice } from "@/components/ai-financial-advice";
 import Link from "next/link";
+import { buildApiUrl } from "@/lib/api"
 
 type FinancialData = {
   expenses: { current: number; goal: number };
@@ -54,7 +55,7 @@ export default function DashboardPage() {
     }
 
     try {
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/dashboard/graphs", {
+      const response = await fetch(buildApiUrl("/api/dashboard/graphs"), {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${jwtToken}`,
@@ -92,7 +93,7 @@ export default function DashboardPage() {
     }
   
     try {
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/dashboard/financialData", {
+      const response = await fetch(buildApiUrl("/api/dashboard/financialData"), {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${jwtToken}`,

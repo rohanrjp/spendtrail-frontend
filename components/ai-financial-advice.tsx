@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Brain } from "lucide-react";
+import { buildApiUrl } from "@/lib/api"
 
 export function AIFinancialAdvice() {
   const [advice, setAdvice] = useState<string | null>(null);
@@ -21,7 +22,7 @@ export function AIFinancialAdvice() {
 
       try {
         const response = await fetch(
-          "https://spendtrail-backend.onrender.com/api/ai",
+          buildApiUrl("/api/ai"),
           {
             method: "GET",
             headers: {

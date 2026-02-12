@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";  
 import { toast } from "sonner";  
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { buildApiUrl } from "@/lib/api"
   
 type Subscription = {  
   id: number;  
@@ -49,7 +50,7 @@ export default function SubscriptionsPage() {
   
     try {  
       const response = await fetch(  
-        "https://spendtrail-backend.onrender.com/api/subscriptions",  
+        buildApiUrl("/api/subscriptions"),  
         {  
           method: "GET",  
           headers: {  
@@ -188,7 +189,7 @@ export default function SubscriptionsPage() {
                 }  
       
                 const response = await fetch(  
-                  `https://spendtrail-backend.onrender.com/api/update_subscription`,  
+                  buildApiUrl(`/api/update_subscription`),  
                   {  
                     method: "PUT",  
                     headers: {  

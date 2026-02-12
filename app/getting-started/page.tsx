@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label"
 import { LandingNavbar } from "@/components/landing-navbar"
 import dynamic from 'next/dynamic'
 import { setToken } from "@/utils/auth"
+import { buildApiUrl } from "@/lib/api"
 
 const EmojiPicker = dynamic(() => import('emoji-picker-react'), { ssr: false })
 
@@ -46,7 +47,7 @@ export default function GettingStartedPage() {
   const onSubmit = async (data: SignUpValues) => {
     setError(null)
     try {
-      const response = await fetch("https://spendtrail-backend.onrender.com/auth/sign_up", {
+      const response = await fetch(buildApiUrl("/auth/sign_up"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

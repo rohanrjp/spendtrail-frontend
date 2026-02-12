@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 type Income = {
   id: number;
@@ -44,7 +45,7 @@ export default function IncomesPage() {
 
     try {
       const response = await fetch(
-        "https://spendtrail-backend.onrender.com/api/incomes",
+        buildApiUrl("/api/incomes"),
         {
           method: "GET",
           headers: {
@@ -87,7 +88,7 @@ export default function IncomesPage() {
       }
 
       const response = await fetch(
-        `https://spendtrail-backend.onrender.com/api/update_income/${updatedIncome.income_category}`,
+        buildApiUrl(`/api/update_income/${updatedIncome.income_category}`),
         {
           method: "PUT",
           headers: {
