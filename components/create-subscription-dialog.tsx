@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 const categories = ["Housing", "Food", "Transportation", "Utilities", "Entertainment", "Other"];
 const frequencies = ["daily", "weekly", "monthly", "yearly"];
@@ -75,7 +76,7 @@ export function CreateSubscriptionDialog({
         ...(repeatCount && { repeat_count: Number(repeatCount) }),
       };
 
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/create_subscription", {
+      const response = await fetch(buildApiUrl("/api/create_subscription"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

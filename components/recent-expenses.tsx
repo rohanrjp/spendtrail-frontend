@@ -5,6 +5,7 @@ import { DataTable } from "@/components/data-table"
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown } from 'lucide-react'
 import { Button } from "@/components/ui/button"
+import { buildApiUrl } from "@/lib/api"
 
 type Expense = {
   id: number
@@ -80,7 +81,7 @@ export function RecentExpenses() {
 
       try {
         
-        const response = await fetch("https://spendtrail-backend.onrender.com/api/dashboard/recent_expenses", {
+        const response = await fetch(buildApiUrl("/api/dashboard/recent_expenses"), {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${jwtToken}`,

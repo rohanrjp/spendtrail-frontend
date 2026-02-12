@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { ExpenseCategories } from "@/components/expense-categories";
 import IncomeExpenseAnalysis from "@/components/incomevsexpense";
 import { CreditCard, Wallet, PiggyBank, TrendingUp } from "lucide-react";
+import { buildApiUrl } from "@/lib/api"
 
 const months = [
   "January", "February", "March", "April", "May", "June",
@@ -67,7 +68,7 @@ const calculatePercentage = (current: number, goal: number) => {
   
       try {
         const response = await fetch(
-          `https://spendtrail-backend.onrender.com/api/dashboard/past-reports/?month=${selectedMonth}&year=${selectedYear}`,
+          `${buildApiUrl("/api/dashboard/past-reports/")}?month=${selectedMonth}&year=${selectedYear}`,
           {
             method: "GET",
             headers: {

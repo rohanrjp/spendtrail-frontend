@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import dynamic from 'next/dynamic'
 import { toast } from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 
 
@@ -33,7 +34,7 @@ export function CreateBudgetDialog({ open, onOpenChange, onBudgetCreated }: Crea
     setError(null)
 
     try {
-      const response = await fetch('https://spendtrail-backend.onrender.com/api/create_budget', {
+      const response = await fetch(buildApiUrl('/api/create_budget'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

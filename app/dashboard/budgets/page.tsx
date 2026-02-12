@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner";
+import { buildApiUrl } from "@/lib/api"
 
 
 interface Budget {
@@ -39,7 +40,7 @@ export default function BudgetsPage() {
         return
       }
 
-      const response = await fetch("https://spendtrail-backend.onrender.com/api/budget_details", {
+      const response = await fetch(buildApiUrl("/api/budget_details"), {
         method: "GET",
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -73,7 +74,7 @@ export default function BudgetsPage() {
       const token = localStorage.getItem("jwt_token")
     
       const response = await fetch(
-        `https://spendtrail-backend.onrender.com/api/update_budget/${updatedBudget.category}`,
+        buildApiUrl(`/api/update_budget/${updatedBudget.category}`),
         {
           method: "PUT",
           headers: {
