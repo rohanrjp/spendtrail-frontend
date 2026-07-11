@@ -16,6 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { buildApiUrl } from "@/lib/api"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 type Expense = {
   id: number;
@@ -32,6 +34,7 @@ export default function ExpensesPage() {
   const [error, setError] = useState<string | null>(null);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+
   const [editingExpenseGroup, setEditingExpenseGroup] = useState<{
     category: string;
     emoji: string;
@@ -122,7 +125,7 @@ export default function ExpensesPage() {
       const token = localStorage.getItem("jwt_token");
       if (!token) throw new Error("User is not authenticated");
 
-      const response = await fetch(        
+      const response = await fetch(
         buildApiUrl(`/api/update_expense/${editingExpenseGroup.category}`),
         {
           method: "PUT",
@@ -185,7 +188,7 @@ export default function ExpensesPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Expenses</h1>
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {/* Create expense tile */}
+
         <Card
           className="cursor-pointer"
           onClick={() => setIsCreateDialogOpen(true)}
@@ -199,7 +202,6 @@ export default function ExpensesPage() {
           </CardContent>
         </Card>
 
-        {/* Expense tiles */}
         {Object.entries(groupedExpenses).map(([category, info]) => (
           <Card
             key={category}
@@ -213,10 +215,10 @@ export default function ExpensesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-1">
-              <p className="text-2xl font-bold">₹ {info.total}</p>
+              <p className="text-2xl font-bold">{formatCurrency(info.total, getUserCurrency())}</p>
               {info.subscriptionTotal > 0 && (
                 <p className="text-sm text-muted-foreground">
-                  Subscription Expense So Far: ₹ {info.subscriptionTotal}
+                  Subscription Expense So Far: {formatCurrency(info.subscriptionTotal, getUserCurrency())}
                 </p>
               )}
             </CardContent>
@@ -224,14 +226,12 @@ export default function ExpensesPage() {
         ))}
       </div>
 
-      {/* Create Dialog */}
       <CreateExpenseDialog
         open={isCreateDialogOpen}
         onOpenChange={setIsCreateDialogOpen}
         onExpenseCreated={fetchExpenses}
       />
 
-      {/* Edit Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent>
           <DialogHeader>
@@ -240,7 +240,6 @@ export default function ExpensesPage() {
           {editingExpenseGroup && (
             <form onSubmit={handleSubmit}>
               <div className="grid gap-4 py-4">
-                {/* Editable input */}
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="amount" className="text-right">
                     Add Amount
@@ -256,7 +255,6 @@ export default function ExpensesPage() {
                   />
                 </div>
 
-                {/* Read-only subscription display */}
                 {editingExpenseGroup.subscriptionTotal > 0 && (
                   <div className="grid grid-cols-4 items-center gap-4">
                     <Label className="text-right">Subscription Spent</Label>

@@ -17,6 +17,8 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { buildApiUrl } from "@/lib/api"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 type Income = {
   id: number;
@@ -184,7 +186,7 @@ export default function IncomesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold">₹ {income.income_amount}</p>
+              <p className="text-2xl font-bold">{formatCurrency(income.income_amount, getUserCurrency())}</p>
             </CardContent>
           </Card>
         ))}

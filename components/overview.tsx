@@ -1,6 +1,8 @@
 "use client"
 
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend } from "recharts"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 interface OverviewProps {
   data: { name: string; expenses: number; budget: number }[]
@@ -22,7 +24,7 @@ export function Overview({ data }: OverviewProps) {
           fontSize={12}
           tickLine={false}
           axisLine={false}
-          tickFormatter={(value) => `$${value}`}
+          tickFormatter={(value) => formatCurrency(value, getUserCurrency()).replace(/\.\d{2}$/, "")}
         />
         <Tooltip
           contentStyle={{ background: "var(--background)", border: "1px solid var(--border)" }}

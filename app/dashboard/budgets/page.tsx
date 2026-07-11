@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner";
 import { buildApiUrl } from "@/lib/api"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 
 interface Budget {
@@ -152,9 +154,9 @@ export default function BudgetsPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-2xl font-bold">₹ {budget.total_budget_amount}</p>
-                  <p>Spent: ₹ {budget.spent}</p>
-                  <p>Remaining: ₹ {budget.remaining}</p>
+                  <p className="text-2xl font-bold">{formatCurrency(budget.total_budget_amount, getUserCurrency())}</p>
+                  <p>Spent: {formatCurrency(budget.spent, getUserCurrency())}</p>
+                  <p>Remaining: {formatCurrency(budget.remaining, getUserCurrency())}</p>
                 </CardContent>
               </Card>
             ))}

@@ -9,6 +9,8 @@ import { CreditCard, Wallet, PiggyBank, TrendingUp } from "lucide-react";
 import { AIFinancialAdvice } from "@/components/ai-financial-advice";
 import Link from "next/link";
 import { buildApiUrl } from "@/lib/api"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 type FinancialData = {
   expenses: { current: number; goal: number };
@@ -139,14 +141,14 @@ export default function DashboardPage() {
             <CreditCard className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹{financialData.expenses.current.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{formatCurrency(financialData.expenses.current, getUserCurrency())}</div>
             <p className="text-xs text-muted-foreground">{calculatePercentage(financialData.expenses.current, financialData.expenses.goal)}% of total budget</p>
             <div className="mt-4 h-3 w-full bg-accent rounded-full overflow-hidden relative">
               <div className="h-full bg-red-500 absolute top-0 left-0 transition-all duration-500 ease-in-out" style={{ width: `${calculatePercentage(financialData.expenses.current, financialData.expenses.goal)}%` }}></div>
             </div>
             <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-              <span>₹0</span>
-              <span>₹{financialData.expenses.goal.toFixed(2)}</span>
+              <span>{formatCurrency(0, getUserCurrency())}</span>
+              <span>{formatCurrency(financialData.expenses.goal, getUserCurrency())}</span>
             </div>
           </CardContent>
         </Card>
@@ -158,14 +160,14 @@ export default function DashboardPage() {
             <Wallet className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹{financialData?.budget.current.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">₹{(financialData.budget.goal - financialData?.budget.current).toFixed(2)} remaining</p>
+            <div className="text-2xl font-bold">{formatCurrency(financialData.budget.current, getUserCurrency())}</div>
+            <p className="text-xs text-muted-foreground">{formatCurrency(financialData.budget.goal - financialData.budget.current, getUserCurrency())} remaining</p>
             <div className="mt-4 h-3 w-full bg-accent rounded-full overflow-hidden relative">
               <div className="h-full bg-green-500 absolute top-0 left-0 transition-all duration-500 ease-in-out" style={{ width: `${calculatePercentage(financialData.budget.current, financialData.budget.goal)}%` }}></div>
             </div>
             <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-              <span>₹0</span>
-              <span>₹{financialData.budget.goal.toFixed(2)}</span>
+              <span>{formatCurrency(0, getUserCurrency())}</span>
+              <span>{formatCurrency(financialData.budget.goal, getUserCurrency())}</span>
             </div>
           </CardContent>
         </Card>
@@ -177,14 +179,14 @@ export default function DashboardPage() {
             <TrendingUp className="h-4 w-4 text-blue-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹{financialData.income.current.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{formatCurrency(financialData.income.current, getUserCurrency())}</div>
             <p className="text-xs text-muted-foreground">{calculatePercentage(financialData.income.current, financialData.income.goal)}% of total incomes goal</p>
             <div className="mt-4 h-3 w-full bg-accent rounded-full overflow-hidden relative">
               <div className="h-full bg-blue-500 absolute top-0 left-0 transition-all duration-500 ease-in-out" style={{ width: `${calculatePercentage(financialData.income.current, financialData.income.goal)}%` }}></div>
             </div>
             <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-              <span>₹0</span>
-              <span>₹{financialData.income.goal.toFixed(2)}</span>
+              <span>{formatCurrency(0, getUserCurrency())}</span>
+              <span>{formatCurrency(financialData.income.goal, getUserCurrency())}</span>
             </div>
           </CardContent>
         </Card>
@@ -195,14 +197,14 @@ export default function DashboardPage() {
             <PiggyBank className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹{financialData.savings.current.toFixed(2)}</div>
+            <div className="text-2xl font-bold">{formatCurrency(financialData.savings.current, getUserCurrency())}</div>
             <p className="text-xs text-muted-foreground">{calculatePercentage(financialData.savings.current, financialData.savings.goal)}% of savings goal</p>
             <div className="mt-4 h-3 w-full bg-accent rounded-full overflow-hidden relative">
               <div className="h-full bg-purple-500 absolute top-0 left-0 transition-all duration-500 ease-in-out" style={{ width: `${calculatePercentage(financialData.savings.current, financialData.savings.goal)}%` }}></div>
             </div>
             <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-              <span>₹0</span>
-              <span>₹{financialData.savings.goal.toFixed(2)}</span>
+              <span>{formatCurrency(0, getUserCurrency())}</span>
+              <span>{formatCurrency(financialData.savings.goal, getUserCurrency())}</span>
             </div>
           </CardContent>
         </Card>
