@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { removeToken, getToken } from "@/utils/auth";
+import { setUserCurrency, getUserCurrency } from "@/utils/currency";
+import { formatCurrency } from "@/lib/currency";
 import { Loader2 } from "lucide-react";
 import { buildApiUrl } from "@/lib/api"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 interface UserData {
   id: number;
@@ -61,6 +64,7 @@ export default function ProfilePage() {
 
         const data = await res.json();
         setUserData(data);
+        if (data.currency) setUserCurrency(data.currency);
       } catch (err) {
         setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
@@ -192,11 +196,11 @@ export default function ProfilePage() {
       </div>
       <div className="flex flex-col sm:items-start items-center justify-center">
         <p className="font-semibold">Income Goal</p>
-        <p>{userData?.income_goal ? `₹${userData.income_goal}` : "N/A"}</p>
+        <p>{userData?.income_goal ? formatCurrency(userData.income_goal, getUserCurrency()) : "N/A"}</p>
       </div>
       <div className="flex flex-col sm:items-start items-center justify-center">
         <p className="font-semibold">Savings Goal</p>
-        <p>{userData?.savings_goal ? `₹${userData.savings_goal}` : "N/A"}</p>
+        <p>{userData?.savings_goal ? formatCurrency(userData.savings_goal, getUserCurrency()) : "N/A"}</p>
       </div>
     </div>
   </CardHeader>
@@ -251,6 +255,28 @@ export default function ProfilePage() {
           >
             {loadingSavings ? "Updating..." : "Update Savings Goal"}
           </Button>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Currency Preference</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Select
+            value={getUserCurrency()}
+            onValueChange={(value) => {
+              setUserCurrency(value)
+              window.location.reload()
+            }}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select currency" />
+            </SelectTrigger>
+            <SelectContent className="bg-background">
+              <SelectItem value="INR">₹ INR (Indian Rupee)</SelectItem>
+              <SelectItem value="AUD">A$ AUD (Australian Dollar)</SelectItem>
+            </SelectContent>
+          </Select>
         </CardContent>
       </Card>
     </div>

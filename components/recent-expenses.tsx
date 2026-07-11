@@ -6,6 +6,8 @@ import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown } from 'lucide-react'
 import { Button } from "@/components/ui/button"
 import { buildApiUrl } from "@/lib/api"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 type Expense = {
   id: number
@@ -44,10 +46,7 @@ const columns: ColumnDef<Expense>[] = [
     },
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "INR",
-      }).format(amount)
+      const formatted = formatCurrency(amount, getUserCurrency())
       return <div className="font-medium">{formatted}</div>
     },
   },

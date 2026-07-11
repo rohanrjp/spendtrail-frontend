@@ -1,6 +1,8 @@
 "use client"
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts"
+import { formatCurrency } from "@/lib/currency"
+import { getUserCurrency } from "@/utils/currency"
 
 const data = [
   { name: "Saved", value: 7500 },
@@ -37,7 +39,7 @@ export function SavingsGoal() {
         </PieChart>
       </ResponsiveContainer>
       <div className="text-2xl font-bold mt-4">{percentage}%</div>
-      <div className="text-sm text-gray-500">of $10,000 goal</div>
+      <div className="text-sm text-gray-500">of {formatCurrency(10000, getUserCurrency())} goal</div>
     </div>
   )
 }
