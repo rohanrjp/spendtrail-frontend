@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LineChart, Line, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import { Overview } from "@/components/overview";
 import { Skeleton } from "@/components/ui/skeleton"; 
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 export default function ReportsPage() {
   const [data, setData] = useState({
@@ -19,20 +19,12 @@ export default function ReportsPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const token = localStorage.getItem("jwt_token");
-
-      if (!token) {
-        console.error("JWT token not found");
-        return;
-      }
 
       try {
         setIsLoading(true);
-        const response = await fetch(buildApiUrl("/api/analytics/graph_data"), {
+        const response = await fetch(apiUrl("/api/analytics/graph_data"), {
           method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+          headers: {"Content-Type": "application/json",
           },
         });
 

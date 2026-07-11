@@ -8,7 +8,7 @@ import  IncomeExpenseAnalysis  from "@/components/incomevsexpense";
 import { CreditCard, Wallet, PiggyBank, TrendingUp } from "lucide-react";
 import { AIFinancialAdvice } from "@/components/ai-financial-advice";
 import Link from "next/link";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -49,19 +49,10 @@ export default function DashboardPage() {
   const [financialData, setFinancialData] = useState<FinancialData | null>(null);
 
   const fetchDashboardData = async () => {
-    const jwtToken = localStorage.getItem('jwt_token'); 
-
-    if (!jwtToken) {
-      console.error("JWT token is missing in localStorage.");
-      return;
-    }
-
     try {
-      const response = await fetch(buildApiUrl("/api/dashboard/graphs"), {
+      const response = await fetch(apiUrl("/api/dashboard/graphs"), {
         method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${jwtToken}`,
-          'Content-Type': 'application/json',
+        headers: { 'Content-Type': 'application/json',
         },
       });
 
@@ -87,19 +78,10 @@ export default function DashboardPage() {
   };
 
   const fetchFinancialData = async () => {
-    const jwtToken = localStorage.getItem('jwt_token');  
-  
-    if (!jwtToken) {
-      console.error("JWT token is missing in localStorage.");
-      return;
-    }
-  
     try {
-      const response = await fetch(buildApiUrl("/api/dashboard/financialData"), {
+      const response = await fetch(apiUrl("/api/dashboard/financialData"), {
         method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${jwtToken}`,
-          'Content-Type': 'application/json',
+        headers: { 'Content-Type': 'application/json',
         },
       });
   

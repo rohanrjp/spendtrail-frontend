@@ -5,7 +5,7 @@ import { DataTable } from "@/components/data-table"
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown } from 'lucide-react'
 import { Button } from "@/components/ui/button"
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -71,20 +71,11 @@ export function RecentExpenses() {
 
   useEffect(() => {
     const fetchExpenses = async () => {
-      const jwtToken = localStorage.getItem('jwt_token')  
-
-      if (!jwtToken) {
-        console.error("JWT token is missing in localStorage.")
-        return
-      }
-
       try {
         
-        const response = await fetch(buildApiUrl("/api/dashboard/recent_expenses"), {
+        const response = await fetch(apiUrl("/api/dashboard/recent_expenses"), {
           method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${jwtToken}`,
-            'Content-Type': 'application/json',
+          headers: { 'Content-Type': 'application/json',
           },
         })
 

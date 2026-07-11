@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { ExpenseCategories } from "@/components/expense-categories";
 import IncomeExpenseAnalysis from "@/components/incomevsexpense";
 import { CreditCard, Wallet, PiggyBank, TrendingUp } from "lucide-react";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -60,22 +60,13 @@ const calculatePercentage = (current: number, goal: number) => {
       if (!selectedMonth || !selectedYear) return;
   
       setLoading(true);
-      const jwtToken = localStorage.getItem("jwt_token");
-  
-      if (!jwtToken) {
-        console.error("JWT token is missing.");
-        setLoading(false);
-        return;
-      }
-  
+
       try {
         const response = await fetch(
-          `${buildApiUrl("/api/dashboard/past-reports/")}?month=${selectedMonth}&year=${selectedYear}`,
+          `${apiUrl("/api/dashboard/past-reports/")}?month=${selectedMonth}&year=${selectedYear}`,
           {
             method: "GET",
-            headers: {
-              Authorization: `Bearer ${jwtToken}`,
-              "Content-Type": "application/json",
+            headers: {"Content-Type": "application/json",
             },
           }
         );

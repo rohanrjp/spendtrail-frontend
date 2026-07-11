@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -35,18 +35,9 @@ export default function BudgetsPage() {
     setError("")
 
     try {
-      const token = localStorage.getItem("jwt_token")
-
-      if (!token) {
-        setError("Authorization token not found.")
-        return
-      }
-
-      const response = await fetch(buildApiUrl("/api/budget_details"), {
+      const response = await fetch(apiUrl("/api/budget_details"), {
         method: "GET",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-        },
+        headers: { },
       })
 
       if (!response.ok) {
@@ -73,16 +64,12 @@ export default function BudgetsPage() {
 
   const handleUpdateBudget = async (updatedBudget: Budget) => {
     try {
-      const token = localStorage.getItem("jwt_token")
-    
       const response = await fetch(
-        buildApiUrl(`/api/update_budget/${updatedBudget.category}`),
+        apiUrl(`/api/update_budget/${updatedBudget.category}`),
         {
           method: "PUT",
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+            "Content-Type": "application/json",},
           body: JSON.stringify({
             amount_to_add: updatedBudget.total_budget_amount, 
           }),
