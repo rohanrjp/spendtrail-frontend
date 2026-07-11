@@ -6,11 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { removeToken, getToken } from "@/utils/auth";
+import { removeToken } from "@/utils/auth";
 import { setUserCurrency, getUserCurrency } from "@/utils/currency";
 import { formatCurrency } from "@/lib/currency";
 import { Loader2 } from "lucide-react";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 interface UserData {
@@ -40,18 +40,11 @@ export default function ProfilePage() {
       setLoading(true);
       setError(null);
 
-      const token = getToken();
-      if (!token) {
-        setError("No token found, please log in");
-        setLoading(false);
-        return;
-      }
-
       try {
         const res = await fetch(
-          buildApiUrl("/auth/profile"),
+          apiUrl("/auth/profile"),
           {
-            headers: { Authorization: `Bearer ${token}` },
+            credentials: "include",
           }
         );
 
@@ -76,12 +69,6 @@ export default function ProfilePage() {
   }, []);
 
   const handleUpdateGoal = async (goalType: "income" | "savings") => {
-    const token = getToken();
-    if (!token) {
-      alert("No token found. Please log in.");
-      return;
-    }
-
     const goalValue = goalType === "income" ? incomeGoal : savingsGoal;
     if (!goalValue || isNaN(parseFloat(goalValue))) {
       alert("Please enter a valid amount");
@@ -92,13 +79,13 @@ export default function ProfilePage() {
 
     try {
       const res = await fetch(
-        buildApiUrl(`/api/dashboard/update_${goalType}_goal`),
+        apiUrl(`/api/dashboard/update_${goalType}_goal`),
         {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
           },
+          credentials: "include",
           body: JSON.stringify({ amount_to_update: parseFloat(goalValue) }),
         }
       );
@@ -128,8 +115,11 @@ export default function ProfilePage() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setIsLoggingOut(true);
+    try {
+      await fetch(apiUrl("/auth/logout"), { method: "POST", credentials: "include" });
+    } catch {}
     removeToken();
     router.push("/");
   };

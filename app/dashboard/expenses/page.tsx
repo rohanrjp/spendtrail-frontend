@@ -15,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -51,15 +51,11 @@ export default function ExpensesPage() {
   const fetchExpenses = async () => {
     setIsLoading(true);
     setError(null);
-    const token = localStorage.getItem("jwt_token");
-
     try {
-      const response = await fetch(buildApiUrl("/api/expenses"), {
+      const response = await fetch(apiUrl("/api/expenses"), {
         method: "GET",
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          "Content-Type": "application/json",},
       });
 
       if (!response.ok) {
@@ -122,17 +118,12 @@ export default function ExpensesPage() {
     if (!editingExpenseGroup) return;
 
     try {
-      const token = localStorage.getItem("jwt_token");
-      if (!token) throw new Error("User is not authenticated");
-
       const response = await fetch(
-        buildApiUrl(`/api/update_expense/${editingExpenseGroup.category}`),
+        apiUrl(`/api/update_expense/${editingExpenseGroup.category}`),
         {
           method: "PUT",
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+            "Content-Type": "application/json",},
           body: JSON.stringify({ amount_to_add: amountToAdd }),
         }
       );

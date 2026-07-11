@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import dynamic from 'next/dynamic'
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 
 
@@ -30,16 +30,13 @@ export function CreateBudgetDialog({ open, onOpenChange, onBudgetCreated }: Crea
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const token = localStorage.getItem('jwt_token')
     setError(null)
 
     try {
-      const response = await fetch(buildApiUrl('/api/create_budget'), {
+      const response = await fetch(apiUrl('/api/create_budget'), {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
+          'Content-Type': 'application/json',},
         body: JSON.stringify({
           budget_category: category,
           budget_emoji: emoji,

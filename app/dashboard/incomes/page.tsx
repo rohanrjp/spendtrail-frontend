@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 import { formatCurrency } from "@/lib/currency"
 import { getUserCurrency } from "@/utils/currency"
 
@@ -43,17 +43,13 @@ export default function IncomesPage() {
     setIsLoading(true);
     setError(null);
 
-    const token = localStorage.getItem("jwt_token");
-
     try {
       const response = await fetch(
-        buildApiUrl("/api/incomes"),
+        apiUrl("/api/incomes"),
         {
           method: "GET",
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+            "Content-Type": "application/json",},
         }
       );
 
@@ -84,19 +80,12 @@ export default function IncomesPage() {
 
   const handleUpdateIncome = async (updatedIncome: Income) => {
     try {
-      const token = localStorage.getItem("jwt_token");
-      if (!token) {
-        throw new Error("User is not authenticated. Please log in.");
-      }
-
       const response = await fetch(
-        buildApiUrl(`/api/update_income/${updatedIncome.income_category}`),
+        apiUrl(`/api/update_income/${updatedIncome.income_category}`),
         {
           method: "PUT",
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+            "Content-Type": "application/json",},
           body: JSON.stringify({
             amount_to_add: updatedIncome.income_amount,
           }),

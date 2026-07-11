@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import dynamic from "next/dynamic";
 import {toast} from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 const EmojiPicker = dynamic(() => import("emoji-picker-react"), { ssr: false });
 
@@ -39,20 +39,16 @@ export function CreateIncomeDialog({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const token = localStorage.getItem("jwt_token");
-
     if (!amount || !category) {
       alert("Please fill all fields!");
       return;
     }
 
     try {
-      const response = await fetch(buildApiUrl("/api/create_income"), {
+      const response = await fetch(apiUrl("/api/create_income"), {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          "Content-Type": "application/json",},
         body: JSON.stringify({
           income_category: category,
           income_emoji: emoji,

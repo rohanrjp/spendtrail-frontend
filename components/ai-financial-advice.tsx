@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Brain } from "lucide-react";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 export function AIFinancialAdvice() {
   const [advice, setAdvice] = useState<string | null>(null);
@@ -13,22 +13,14 @@ export function AIFinancialAdvice() {
 
   useEffect(() => {
     const fetchAdvice = async () => {
-      const token = localStorage.getItem("jwt_token");
-      if (!token) {
-        setError("User is not authenticated");
-        setIsLoading(false);
-        return;
-      }
 
       try {
         const response = await fetch(
-          buildApiUrl("/api/ai"),
+          apiUrl("/api/ai"),
           {
             method: "GET",
             headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`, 
-            },
+              "Content-Type": "application/json",},
           }
         );
 

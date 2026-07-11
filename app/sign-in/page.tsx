@@ -11,9 +11,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { LandingNavbar } from "@/components/landing-navbar"
-import { setToken } from "@/utils/auth"
 import { Loader2 } from 'lucide-react'
-import { buildApiUrl } from "@/lib/api"
 
 const signInSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
@@ -43,20 +41,17 @@ export default function SignInPage() {
       formData.append('username', data.email);
       formData.append('password', data.password);
 
-      const response = await fetch(buildApiUrl("/auth/log_in"), {
+      const response = await fetch("/api/auth/log_in", {
         method: "POST",
         body: formData,
+        credentials: "include",
       });
 
       if (response.ok) {
-        const responseData = await response.json();
-        if (typeof window !== 'undefined') {
-          setToken(responseData.access_token);
-          router.push("/dashboard");
-        }
+        router.push("/dashboard");
       } else {
         const errorData = await response.json();
-        setError(errorData.message || "An error occurred during sign in");
+        setError(errorData.detail || "An error occurred during sign in");
       }
     } catch (err) {
       setError("An error occurred during sign in");
@@ -114,4 +109,3 @@ export default function SignInPage() {
     </div>
   )
 }
-

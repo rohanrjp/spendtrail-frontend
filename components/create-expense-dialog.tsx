@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 const EmojiPicker = dynamic(() => import("emoji-picker-react"), { ssr: false });
 
@@ -36,15 +36,11 @@ export function CreateExpenseDialog({ open, onOpenChange, onExpenseCreated }: Cr
     setErrorMessage(""); 
     setErrorToastShown(false);
 
-    const token = localStorage.getItem("jwt_token");
-
     try {
-      const response = await fetch(buildApiUrl("/api/create_expense"), {
+      const response = await fetch(apiUrl("/api/create_expense"), {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          "Content-Type": "application/json",},
         body: JSON.stringify({
           expense_category: category,
           expense_emoji: emoji,

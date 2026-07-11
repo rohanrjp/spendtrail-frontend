@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";  
 import { toast } from "sonner";  
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
   
 type Subscription = {  
   id: number;  
@@ -46,17 +46,13 @@ export default function SubscriptionsPage() {
     setIsLoading(true);  
     setError(null);  
   
-    const token = localStorage.getItem("jwt_token");  
-  
     try {  
       const response = await fetch(  
-        buildApiUrl("/api/subscriptions"),  
+        apiUrl("/api/subscriptions"),  
         {  
           method: "GET",  
           headers: {  
-            "Content-Type": "application/json",  
-            Authorization: `Bearer ${token}`,  
-          },  
+            "Content-Type": "application/json",},  
         }  
       );  
   
@@ -183,19 +179,12 @@ export default function SubscriptionsPage() {
             onSubmit={async (e) => {  
               e.preventDefault();  
               try {  
-                const token = localStorage.getItem("jwt_token");  
-                if (!token) {  
-                  throw new Error("User is not authenticated");  
-                }  
-      
                 const response = await fetch(  
-                  buildApiUrl(`/api/update_subscription`),  
+                  apiUrl(`/api/update_subscription`),  
                   {  
                     method: "PUT",  
                     headers: {  
-                      "Content-Type": "application/json",  
-                      Authorization: `Bearer ${token}`,  
-                    },  
+                      "Content-Type": "application/json",},  
                     body: JSON.stringify({ 
                       id: editingSubscription.id,
                       amount: editingSubscription.amount,

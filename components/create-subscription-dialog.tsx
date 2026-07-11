@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { buildApiUrl } from "@/lib/api"
+import { apiUrl } from "@/lib/api"
 
 const categories = ["Housing", "Food", "Transportation", "Utilities", "Entertainment", "Other"];
 const frequencies = ["daily", "weekly", "monthly", "yearly"];
@@ -63,8 +63,6 @@ export function CreateSubscriptionDialog({
       return;
     }
 
-    const token = localStorage.getItem("jwt_token");
-
     try {
       const payload = {
         name,
@@ -76,12 +74,10 @@ export function CreateSubscriptionDialog({
         ...(repeatCount && { repeat_count: Number(repeatCount) }),
       };
 
-      const response = await fetch(buildApiUrl("/api/create_subscription"), {
+      const response = await fetch(apiUrl("/api/create_subscription"), {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+          "Content-Type": "application/json",},
         body: JSON.stringify(payload),
       });
 
